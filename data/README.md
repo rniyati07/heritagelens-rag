@@ -1,0 +1,9 @@
+# HeritageLens document sources
+
+Credit the **UNESCO World Heritage Centre**, *World Heritage List*. On December 29, 2026, HeritageLens selected ten records by `id_no` from UNESCO DataHub dataset `whc001`. Each file in `raw/` contains the original `short_description_en` field exported as UTF-8 plain text. The property names use the dataset's `name_en` field. [UNESCO DataHub dataset](https://data.unesco.org/explore/dataset/whc001/analyze?flg=en-us) · [Records API](https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/records)
+
+UNESCO DataHub publishes this dataset under Creative Commons Attribution-ShareAlike 4.0 International. The selected descriptions and their cleaned copies carry that license. Keep the credit, source and license links, and an indication of changes when redistributing them. Distribute adaptations under the same license. [Dataset license metadata](https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+`sources.csv` links to the individual World Heritage Centre property pages for identification. The `license` column refers to the descriptions obtained through DataHub. The `state` column records the Indian state or territory. The current state name Odisha is used for Konârak. [Government of Odisha](https://puri.odisha.gov.in/en/tourism/tourist-places/konark)
+
+From the repository root, run `python -m src.preprocess` in the existing virtual environment to regenerate `documents/`. Cleaning normalizes whitespace, removes standalone license notices if present, and writes a final newline. The historical wording is preserved. Run `python -m src.document_loader` to load the cleaned corpus and display per-site word counts, or import `load_documents` from `src.document_loader` to use the documents in code. Run `python -m pytest -q` to check the dataset and the pipeline.

@@ -18,25 +18,49 @@ The reference environment uses Python **3.13.3**, Streamlit **1.69.0**, ChromaDB
 ## Architecture
 
 ```mermaid
-flowchart LR
-    subgraph Build["Build the index"]
-        Raw["UNESCO short descriptions"] --> Clean["Clean and load documents"]
-        CSV["Source manifest"] --> Clean
-        Clean --> Chunks["Split into chunks and attach metadata"]
-        Chunks --> EmbedDocs["MiniLM document embeddings"]
-        EmbedDocs --> Store[("Persistent Chroma index")]
+%%{init: {
+    "theme": "neutral",
+    "themeVariables": {
+        "fontSize": "18px",
+        "fontFamily": "Arial, sans-serif"
+    },
+    "flowchart": {
+        "nodeSpacing": 25,
+        "rankSpacing": 30,
+        "curve": "linear",
+        "padding": 12
+    }
+}}%%
+
+flowchart TB
+
+    subgraph Build["01. Document Indexing"]
+        direction LR
+        Raw["UNESCO<br/>Descriptions"] --> Clean["Clean and Load<br/>Documents"]
+        CSV["Source<br/>Manifest"] --> Clean
+        Clean --> Chunks["Chunking and<br/>Metadata"]
+        Chunks --> EmbedDocs["MiniLM<br/>Embeddings"]
+        EmbedDocs --> Store[("Persistent<br/>Chroma Index")]
     end
-    subgraph Query["Answer a question"]
-        User["Streamlit or CLI question"] --> EmbedQuery["MiniLM query embedding"]
-        EmbedQuery --> Search["Retrieve top 4 by cosine distance"]
-        Search --> Prompt["Prepare question and evidence IDs"]
-        Prompt --> Llama["Ollama Llama 3.2 selects evidence"]
-        Llama --> Validate["Validate selected IDs"]
-        Validate -->|"Valid evidence IDs"| Answer["Cited excerpts"]
-        Validate -->|"Empty evidence list"| Abstain["Insufficient-context message"]
-        Validate -->|"Invalid IDs"| Invalid["Evidence-selection error"]
+
+    subgraph Query["02. Question Answering"]
+        direction LR
+        User["Streamlit / CLI<br/>Question"] --> EmbedQuery["MiniLM<br/>Query Embedding"]
+        EmbedQuery --> Search["Retrieve Top 4<br/>Cosine Distance"]
+        Search --> Prompt["Question and<br/>Evidence IDs"]
+        Prompt --> Llama["Llama 3.2<br/>Evidence Selection"]
+        Llama --> Validate["Validate<br/>Evidence IDs"]
+
+        Validate -->|"Valid"| Answer["Cited Excerpts"]
+        Validate -->|"Empty"| Abstain["Insufficient Context"]
+        Validate -->|"Invalid"| Invalid["Selection Error"]
     end
-    Store --> Search
+
+    Build -->|"Indexed knowledge base"| Query
+
+    style Build fill:none,stroke:#888888,stroke-width:1.5px
+    style Query fill:none,stroke:#888888,stroke-width:1.5px
+    linkStyle default stroke-width:1.5px
 ```
 
 The app opens the collection matching the current documents, metadata, and embedding settings. Re-running the indexing command reuses a complete matching collection. Read the [RAG fundamentals](docs/rag_fundamentals.md) for the design choices behind each stage.

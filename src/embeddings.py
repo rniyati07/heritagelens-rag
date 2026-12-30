@@ -8,6 +8,7 @@ from transformers import AutoTokenizer, PreTrainedTokenizerBase
 
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+MODEL_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
 EMBEDDING_DIMENSION = 384
 MAX_INPUT_TOKENS = 256
 MODEL_CACHE = Path(__file__).resolve().parents[1] / "models" / "huggingface"
@@ -18,7 +19,7 @@ def create_embeddings() -> HuggingFaceEmbeddings:
     return HuggingFaceEmbeddings(
         model_name=MODEL_NAME,
         cache_folder=str(MODEL_CACHE),
-        model_kwargs={"device": "cpu", "token": False},
+        model_kwargs={"device": "cpu", "token": False, "revision": MODEL_REVISION},
         encode_kwargs={"normalize_embeddings": True},
     )
 
@@ -26,7 +27,7 @@ def create_embeddings() -> HuggingFaceEmbeddings:
 def load_tokenizer() -> PreTrainedTokenizerBase:
     """Load the matching tokenizer from the cache after creating the model."""
     return AutoTokenizer.from_pretrained(
-        MODEL_NAME, cache_dir=MODEL_CACHE, local_files_only=True
+        MODEL_NAME, revision=MODEL_REVISION, cache_dir=MODEL_CACHE, local_files_only=True
     )
 
 

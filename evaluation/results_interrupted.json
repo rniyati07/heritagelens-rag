@@ -1,0 +1,916 @@
+{
+  "run": {
+    "started_utc": "2026-12-29T17:42:36.450182+00:00",
+    "question_sha256": "f43142d5fddf03cbb559baa5dd4a014ef71744a3e889ad5e64fc1b45b90be4fa",
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "ollama_model": "llama3.2:3b",
+    "ollama_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "chunk_size": 600,
+    "chunk_overlap": 100,
+    "top_k": 4,
+    "setup_seconds": 5.57,
+    "scoring": {
+      "retrieval": "Top-1 is any expected site first. Top-k completeness requires all sites or all literal gold anchors across the slot, respectively. Unsupported cases are excluded from aggregate retrieval.",
+      "correctness": "Answerable cases require all literal gold evidence anchors in correctly cited quotes from the retrieved passages. Off-topic but supported quotes lower relevance separately.",
+      "relevance": "An excerpt is relevant if it contains at least one gold anchor for its cited site. This conservative automatic proxy can miss useful surrounding context.",
+      "grounding": "An excerpt must occur verbatim in a retrieved passage.",
+      "citations": "Each excerpt must appear verbatim in a retrieved passage for that source; its citation number, site name and URL must agree with the manifest.",
+      "unsupported": "Exact pipeline abstention with no cited sources, including the partially supported case.",
+      "latency": "Wall-clock time for each sequential pipeline.answer call including retrieval and Ollama; setup and grading are excluded."
+    }
+  },
+  "rows": [
+    {
+      "id": "F01",
+      "category": "factual",
+      "question": "How high is Qutb Minar, and what building material does the description name?",
+      "expected_answer": "72.5 metres and red sandstone.",
+      "required_evidence": [
+        {
+          "site_id": "233",
+          "phrase": "red sandstone tower"
+        },
+        {
+          "site_id": "233",
+          "phrase": "72.5 m high"
+        }
+      ],
+      "elapsed_seconds": 49.155,
+      "answer": "“Built in the early 13th century a few kilometres south of Delhi, the red sandstone tower of Qutb Minar is 72.5 m high, tapering from 2.75 m in diameter at its peak to 14.32 m at its base, and alternating angular and rounded flutings.” [1]",
+      "sources": [
+        {
+          "site_id": "233",
+          "site_name": "Qutb Minar and its Monuments, Delhi",
+          "source_url": "https://whc.unesco.org/en/list/233/"
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "233-600-100-1",
+          "site_id": "233",
+          "distance": 0.33002936840057373
+        },
+        {
+          "chunk_id": "250-600-100-2",
+          "site_id": "250",
+          "distance": 0.699995756149292
+        },
+        {
+          "chunk_id": "251-600-100-1",
+          "site_id": "251",
+          "distance": 0.7647261619567871
+        },
+        {
+          "chunk_id": "246-600-100-1",
+          "site_id": "246",
+          "distance": 0.7831497192382812
+        }
+      ],
+      "scores": {
+        "target_site_at_1": true,
+        "all_target_sites_at_k": true,
+        "all_required_evidence_at_k": true,
+        "evidence": [
+          {
+            "site_id": "233",
+            "phrase": "red sandstone tower",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          },
+          {
+            "site_id": "233",
+            "phrase": "72.5 m high",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          }
+        ],
+        "abstained": false,
+        "answer_correct": true,
+        "excerpts": [
+          {
+            "text": "Built in the early 13th century a few kilometres south of Delhi, the red sandstone tower of Qutb Minar is 72.5 m high, tapering from 2.75 m in diameter at its peak to 14.32 m at its base, and alternating angular and rounded flutings.",
+            "citation_number": 1,
+            "cited_site_id": "233",
+            "grounded": true,
+            "citation_correct": true,
+            "relevant": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "F02",
+      "category": "factual",
+      "question": "During which dynasty were the Khajuraho temples built, and when did that dynasty reach its peak?",
+      "expected_answer": "The Chandella dynasty, which reached its peak between 950 and 1050.",
+      "required_evidence": [
+        {
+          "site_id": "240",
+          "phrase": "Chandella dynasty"
+        },
+        {
+          "site_id": "240",
+          "phrase": "between 950 and 1050"
+        }
+      ],
+      "elapsed_seconds": 23.033,
+      "answer": "“The temples at Khajuraho were built during the Chandella dynasty, which reached its apogee between 950 and 1050.” [1]",
+      "sources": [
+        {
+          "site_id": "240",
+          "site_name": "Khajuraho Group of Monuments",
+          "source_url": "https://whc.unesco.org/en/list/240/"
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "240-600-100-1",
+          "site_id": "240",
+          "distance": 0.31062841415405273
+        },
+        {
+          "chunk_id": "250-600-100-1",
+          "site_id": "250",
+          "distance": 0.4689372777938843
+        },
+        {
+          "chunk_id": "250-600-100-2",
+          "site_id": "250",
+          "distance": 0.5319302082061768
+        },
+        {
+          "chunk_id": "246-600-100-1",
+          "site_id": "246",
+          "distance": 0.538306713104248
+        }
+      ],
+      "scores": {
+        "target_site_at_1": true,
+        "all_target_sites_at_k": true,
+        "all_required_evidence_at_k": true,
+        "evidence": [
+          {
+            "site_id": "240",
+            "phrase": "Chandella dynasty",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          },
+          {
+            "site_id": "240",
+            "phrase": "between 950 and 1050",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          }
+        ],
+        "abstained": false,
+        "answer_correct": true,
+        "excerpts": [
+          {
+            "text": "The temples at Khajuraho were built during the Chandella dynasty, which reached its apogee between 950 and 1050.",
+            "citation_number": 1,
+            "cited_site_id": "240",
+            "grounded": true,
+            "citation_correct": true,
+            "relevant": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "F03",
+      "category": "factual",
+      "question": "Hampi was the last capital of which kingdom?",
+      "expected_answer": "The Hindu Kingdom of Vijayanagar.",
+      "required_evidence": [
+        {
+          "site_id": "241",
+          "phrase": "last capital"
+        },
+        {
+          "site_id": "241",
+          "phrase": "Kingdom of Vijayanagar"
+        }
+      ],
+      "elapsed_seconds": 12.256,
+      "answer": "“The austere, grandiose site of Hampi was the last capital of the last great Hindu Kingdom of Vijayanagar.” [1]",
+      "sources": [
+        {
+          "site_id": "241",
+          "site_name": "Group of Monuments at Hampi",
+          "source_url": "https://whc.unesco.org/en/list/241/"
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "241-600-100-1",
+          "site_id": "241",
+          "distance": 0.36103665828704834
+        },
+        {
+          "chunk_id": "249-600-100-1",
+          "site_id": "249",
+          "distance": 0.7427159547805786
+        },
+        {
+          "chunk_id": "240-600-100-1",
+          "site_id": "240",
+          "distance": 0.7956756353378296
+        },
+        {
+          "chunk_id": "252-600-100-1",
+          "site_id": "252",
+          "distance": 0.7984575629234314
+        }
+      ],
+      "scores": {
+        "target_site_at_1": true,
+        "all_target_sites_at_k": true,
+        "all_required_evidence_at_k": true,
+        "evidence": [
+          {
+            "site_id": "241",
+            "phrase": "last capital",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          },
+          {
+            "site_id": "241",
+            "phrase": "Kingdom of Vijayanagar",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          }
+        ],
+        "abstained": false,
+        "answer_correct": true,
+        "excerpts": [
+          {
+            "text": "The austere, grandiose site of Hampi was the last capital of the last great Hindu Kingdom of Vijayanagar.",
+            "citation_number": 1,
+            "cited_site_id": "241",
+            "grounded": true,
+            "citation_correct": true,
+            "relevant": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "F04",
+      "category": "factual",
+      "question": "What two forms of visual art at Ajanta are described as masterpieces of Buddhist religious art?",
+      "expected_answer": "Paintings and sculptures.",
+      "required_evidence": [
+        {
+          "site_id": "242",
+          "phrase": "paintings and sculptures of Ajanta"
+        }
+      ],
+      "elapsed_seconds": 14.073,
+      "answer": "“The paintings and sculptures of Ajanta, considered masterpieces of Buddhist religious art, have had a considerable artistic influence.” [1]",
+      "sources": [
+        {
+          "site_id": "242",
+          "site_name": "Ajanta Caves",
+          "source_url": "https://whc.unesco.org/en/list/242/"
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "242-600-100-1",
+          "site_id": "242",
+          "distance": 0.339072585105896
+        },
+        {
+          "chunk_id": "240-600-100-1",
+          "site_id": "240",
+          "distance": 0.5059893131256104
+        },
+        {
+          "chunk_id": "252-600-100-1",
+          "site_id": "252",
+          "distance": 0.5810077786445618
+        },
+        {
+          "chunk_id": "250-600-100-2",
+          "site_id": "250",
+          "distance": 0.5920530557632446
+        }
+      ],
+      "scores": {
+        "target_site_at_1": true,
+        "all_target_sites_at_k": true,
+        "all_required_evidence_at_k": true,
+        "evidence": [
+          {
+            "site_id": "242",
+            "phrase": "paintings and sculptures of Ajanta",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          }
+        ],
+        "abstained": false,
+        "answer_correct": true,
+        "excerpts": [
+          {
+            "text": "The paintings and sculptures of Ajanta, considered masterpieces of Buddhist religious art, have had a considerable artistic influence.",
+            "citation_number": 1,
+            "cited_site_id": "242",
+            "grounded": true,
+            "citation_correct": true,
+            "relevant": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "F05",
+      "category": "factual",
+      "question": "How many monasteries and temples does the Ellora description count, and how far do they extend?",
+      "expected_answer": "34 monasteries and temples extending over more than 2 kilometres.",
+      "required_evidence": [
+        {
+          "site_id": "243",
+          "phrase": "34 monasteries and temples"
+        },
+        {
+          "site_id": "243",
+          "phrase": "extending over more than 2 km"
+        }
+      ],
+      "elapsed_seconds": 19.036,
+      "answer": "“These 34 monasteries and temples, extending over more than 2 km, were dug side by side in the wall of a high basalt cliff, not far from Aurangabad, in Maharashtra.” [1]",
+      "sources": [
+        {
+          "site_id": "243",
+          "site_name": "Ellora Caves",
+          "source_url": "https://whc.unesco.org/en/list/243/"
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "243-600-100-1",
+          "site_id": "243",
+          "distance": 0.3117724657058716
+        },
+        {
+          "chunk_id": "240-600-100-1",
+          "site_id": "240",
+          "distance": 0.5811103582382202
+        },
+        {
+          "chunk_id": "242-600-100-1",
+          "site_id": "242",
+          "distance": 0.6517484784126282
+        },
+        {
+          "chunk_id": "250-600-100-1",
+          "site_id": "250",
+          "distance": 0.6563057899475098
+        }
+      ],
+      "scores": {
+        "target_site_at_1": true,
+        "all_target_sites_at_k": true,
+        "all_required_evidence_at_k": true,
+        "evidence": [
+          {
+            "site_id": "243",
+            "phrase": "34 monasteries and temples",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          },
+          {
+            "site_id": "243",
+            "phrase": "extending over more than 2 km",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          }
+        ],
+        "abstained": false,
+        "answer_correct": true,
+        "excerpts": [
+          {
+            "text": "These 34 monasteries and temples, extending over more than 2 km, were dug side by side in the wall of a high basalt cliff, not far from Aurangabad, in Maharashtra.",
+            "citation_number": 1,
+            "cited_site_id": "243",
+            "grounded": true,
+            "citation_correct": true,
+            "relevant": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "F06",
+      "category": "factual",
+      "question": "Where on the coastline is the Sun Temple at Konarak, and in which century was it built?",
+      "expected_answer": "On the Bay of Bengal, and it was built in the 13th century.",
+      "required_evidence": [
+        {
+          "site_id": "246",
+          "phrase": "shores of the Bay of Bengal"
+        },
+        {
+          "site_id": "246",
+          "phrase": "Built in the 13th century"
+        }
+      ],
+      "elapsed_seconds": 21.251,
+      "answer": "“On the shores of the Bay of Bengal, bathed in the rays of the rising sun, the temple at Konarak is a monumental representation of the sun god Surya's chariot; its 24 wheels are decorated with symbolic designs and it is led by a team of six horses.” [1]\n“Built in the 13th century, it is one of India's most famous Brahman sanctuaries.” [1]",
+      "sources": [
+        {
+          "site_id": "246",
+          "site_name": "Sun Temple, Konârak",
+          "source_url": "https://whc.unesco.org/en/list/246/"
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "246-600-100-1",
+          "site_id": "246",
+          "distance": 0.2948356866836548
+        },
+        {
+          "chunk_id": "240-600-100-1",
+          "site_id": "240",
+          "distance": 0.49123406410217285
+        },
+        {
+          "chunk_id": "250-600-100-1",
+          "site_id": "250",
+          "distance": 0.6012887954711914
+        },
+        {
+          "chunk_id": "249-600-100-1",
+          "site_id": "249",
+          "distance": 0.6081972718238831
+        }
+      ],
+      "scores": {
+        "target_site_at_1": true,
+        "all_target_sites_at_k": true,
+        "all_required_evidence_at_k": true,
+        "evidence": [
+          {
+            "site_id": "246",
+            "phrase": "shores of the Bay of Bengal",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          },
+          {
+            "site_id": "246",
+            "phrase": "Built in the 13th century",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          }
+        ],
+        "abstained": false,
+        "answer_correct": true,
+        "excerpts": [
+          {
+            "text": "On the shores of the Bay of Bengal, bathed in the rays of the rising sun, the temple at Konarak is a monumental representation of the sun god Surya's chariot; its 24 wheels are decorated with symbolic designs and it is led by a team of six horses.",
+            "citation_number": 1,
+            "cited_site_id": "246",
+            "grounded": true,
+            "citation_correct": true,
+            "relevant": true
+          },
+          {
+            "text": "Built in the 13th century, it is one of India's most famous Brahman sanctuaries.",
+            "citation_number": 1,
+            "cited_site_id": "246",
+            "grounded": true,
+            "citation_correct": true,
+            "relevant": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "F07",
+      "category": "factual",
+      "question": "Which rulers founded Mahabalipuram's sanctuaries, and along which coast were they carved?",
+      "expected_answer": "The Pallava kings, along the Coromandel coast.",
+      "required_evidence": [
+        {
+          "site_id": "249",
+          "phrase": "founded by the Pallava kings"
+        },
+        {
+          "site_id": "249",
+          "phrase": "along the Coromandel coast"
+        }
+      ],
+      "elapsed_seconds": 25.955,
+      "answer": "“This group of sanctuaries, founded by the Pallava kings, was carved out of rock along the Coromandel coast in the 7th and 8th centuries.” [1]",
+      "sources": [
+        {
+          "site_id": "249",
+          "site_name": "Group of Monuments at Mahabalipuram",
+          "source_url": "https://whc.unesco.org/en/list/249/"
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "249-600-100-1",
+          "site_id": "249",
+          "distance": 0.43246692419052124
+        },
+        {
+          "chunk_id": "241-600-100-1",
+          "site_id": "241",
+          "distance": 0.5216057896614075
+        },
+        {
+          "chunk_id": "240-600-100-1",
+          "site_id": "240",
+          "distance": 0.6417919397354126
+        },
+        {
+          "chunk_id": "250-600-100-2",
+          "site_id": "250",
+          "distance": 0.6606751084327698
+        }
+      ],
+      "scores": {
+        "target_site_at_1": true,
+        "all_target_sites_at_k": true,
+        "all_required_evidence_at_k": true,
+        "evidence": [
+          {
+            "site_id": "249",
+            "phrase": "founded by the Pallava kings",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          },
+          {
+            "site_id": "249",
+            "phrase": "along the Coromandel coast",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          }
+        ],
+        "abstained": false,
+        "answer_correct": true,
+        "excerpts": [
+          {
+            "text": "This group of sanctuaries, founded by the Pallava kings, was carved out of rock along the Coromandel coast in the 7th and 8th centuries.",
+            "citation_number": 1,
+            "cited_site_id": "249",
+            "grounded": true,
+            "citation_correct": true,
+            "relevant": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "F08",
+      "category": "factual",
+      "question": "Who built the temple at Gangaikondacholisvaram, and in what year was it completed?",
+      "expected_answer": "Rajendra I built it, and it was completed in 1035.",
+      "required_evidence": [
+        {
+          "site_id": "250",
+          "phrase": "built by Rajendra I"
+        },
+        {
+          "site_id": "250",
+          "phrase": "completed in 1035"
+        }
+      ],
+      "elapsed_seconds": 22.407,
+      "answer": "“The Temple of Gangaikondacholisvaram, built by Rajendra I, was completed in 1035.” [1]",
+      "sources": [
+        {
+          "site_id": "250",
+          "site_name": "Great Living Chola Temples",
+          "source_url": "https://whc.unesco.org/en/list/250/"
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "250-600-100-1",
+          "site_id": "250",
+          "distance": 0.36346304416656494
+        },
+        {
+          "chunk_id": "240-600-100-1",
+          "site_id": "240",
+          "distance": 0.4913061857223511
+        },
+        {
+          "chunk_id": "250-600-100-2",
+          "site_id": "250",
+          "distance": 0.5080647468566895
+        },
+        {
+          "chunk_id": "249-600-100-1",
+          "site_id": "249",
+          "distance": 0.5431579351425171
+        }
+      ],
+      "scores": {
+        "target_site_at_1": true,
+        "all_target_sites_at_k": true,
+        "all_required_evidence_at_k": true,
+        "evidence": [
+          {
+            "site_id": "250",
+            "phrase": "built by Rajendra I",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          },
+          {
+            "site_id": "250",
+            "phrase": "completed in 1035",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          }
+        ],
+        "abstained": false,
+        "answer_correct": true,
+        "excerpts": [
+          {
+            "text": "The Temple of Gangaikondacholisvaram, built by Rajendra I, was completed in 1035.",
+            "citation_number": 1,
+            "cited_site_id": "250",
+            "grounded": true,
+            "citation_correct": true,
+            "relevant": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "F09",
+      "category": "factual",
+      "question": "How long are Agra Fort's enclosure walls?",
+      "expected_answer": "2.5 kilometres.",
+      "required_evidence": [
+        {
+          "site_id": "251",
+          "phrase": "2.5-km-long enclosure walls"
+        }
+      ],
+      "elapsed_seconds": 15.698,
+      "answer": "“This powerful fortress of red sandstone encompasses, within its 2.5-km-long enclosure walls, the imperial city of the Mughal rulers.” [1]",
+      "sources": [
+        {
+          "site_id": "251",
+          "site_name": "Agra Fort",
+          "source_url": "https://whc.unesco.org/en/list/251/"
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "251-600-100-1",
+          "site_id": "251",
+          "distance": 0.4313499927520752
+        },
+        {
+          "chunk_id": "233-600-100-1",
+          "site_id": "233",
+          "distance": 0.5838748216629028
+        },
+        {
+          "chunk_id": "249-600-100-1",
+          "site_id": "249",
+          "distance": 0.6290329694747925
+        },
+        {
+          "chunk_id": "250-600-100-2",
+          "site_id": "250",
+          "distance": 0.6799104809761047
+        }
+      ],
+      "scores": {
+        "target_site_at_1": true,
+        "all_target_sites_at_k": true,
+        "all_required_evidence_at_k": true,
+        "evidence": [
+          {
+            "site_id": "251",
+            "phrase": "2.5-km-long enclosure walls",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          }
+        ],
+        "abstained": false,
+        "answer_correct": true,
+        "excerpts": [
+          {
+            "text": "This powerful fortress of red sandstone encompasses, within its 2.5-km-long enclosure walls, the imperial city of the Mughal rulers.",
+            "citation_number": 1,
+            "cited_site_id": "251",
+            "grounded": true,
+            "citation_correct": true,
+            "relevant": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "F10",
+      "category": "factual",
+      "question": "Between which years was the Taj Mahal built, according to its short description?",
+      "expected_answer": "Between 1631 and 1648.",
+      "required_evidence": [
+        {
+          "site_id": "252",
+          "phrase": "between 1631 and 1648"
+        }
+      ],
+      "elapsed_seconds": 13.195,
+      "answer": "“An immense mausoleum of white marble, built in Agra between 1631 and 1648 by order of the Mughal emperor Shah Jahan in memory of his favourite wife, the Taj Mahal is the jewel of Muslim art in India and one of the universally admired masterpieces of the world's heritage.” [1]",
+      "sources": [
+        {
+          "site_id": "252",
+          "site_name": "Taj Mahal",
+          "source_url": "https://whc.unesco.org/en/list/252/"
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "252-600-100-1",
+          "site_id": "252",
+          "distance": 0.28726470470428467
+        },
+        {
+          "chunk_id": "251-600-100-1",
+          "site_id": "251",
+          "distance": 0.4106122851371765
+        },
+        {
+          "chunk_id": "233-600-100-1",
+          "site_id": "233",
+          "distance": 0.5444400310516357
+        },
+        {
+          "chunk_id": "242-600-100-1",
+          "site_id": "242",
+          "distance": 0.5609273910522461
+        }
+      ],
+      "scores": {
+        "target_site_at_1": true,
+        "all_target_sites_at_k": true,
+        "all_required_evidence_at_k": true,
+        "evidence": [
+          {
+            "site_id": "252",
+            "phrase": "between 1631 and 1648",
+            "first_retrieval_rank": 1,
+            "presented_to_model": true,
+            "included_in_answer": true
+          }
+        ],
+        "abstained": false,
+        "answer_correct": true,
+        "excerpts": [
+          {
+            "text": "An immense mausoleum of white marble, built in Agra between 1631 and 1648 by order of the Mughal emperor Shah Jahan in memory of his favourite wife, the Taj Mahal is the jewel of Muslim art in India and one of the universally admired masterpieces of the world's heritage.",
+            "citation_number": 1,
+            "cited_site_id": "252",
+            "grounded": true,
+            "citation_correct": true,
+            "relevant": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "P01",
+      "category": "paraphrased",
+      "question": "At the Delhi minaret complex, what is the name of the gateway dated to 1311?",
+      "expected_answer": "The Alai-Darwaza Gate.",
+      "required_evidence": [
+        {
+          "site_id": "233",
+          "phrase": "Alai-Darwaza Gate"
+        },
+        {
+          "site_id": "233",
+          "phrase": "built in 1311"
+        }
+      ],
+      "elapsed_seconds": 2764.535,
+      "error": "Could not reach Ollama at http://localhost:11434. Check that Ollama is running.",
+      "scores": null
+    },
+    {
+      "id": "P02",
+      "category": "paraphrased",
+      "question": "Of the temple groups at Khajuraho, which named temple is singled out for its abundance of carved artwork?",
+      "expected_answer": "The Temple of Kandariya.",
+      "required_evidence": [
+        {
+          "site_id": "240",
+          "phrase": "Temple of Kandariya"
+        },
+        {
+          "site_id": "240",
+          "phrase": "profusion of sculptures"
+        }
+      ],
+      "elapsed_seconds": 26860.96,
+      "error": "Could not reach Ollama at http://localhost:11434. Check that Ollama is running.",
+      "scores": null
+    },
+    {
+      "id": "P03",
+      "category": "paraphrased",
+      "question": "Which open-air artwork at the Pallava coastal monuments depicts the coming down of a river?",
+      "expected_answer": "Descent of the Ganges, the named open-air relief at Mahabalipuram.",
+      "required_evidence": [
+        {
+          "site_id": "249",
+          "phrase": "open-air reliefs"
+        },
+        {
+          "site_id": "249",
+          "phrase": "Descent of the Ganges"
+        }
+      ],
+      "elapsed_seconds": 125.414,
+      "error": "Could not reach Ollama at http://localhost:11434. Check that Ollama is running.",
+      "scores": null
+    }
+  ],
+  "summary": {
+    "completed": 13,
+    "runtime_errors": 3,
+    "answerable_target_site_at_1": {
+      "passed": 10,
+      "total": 13
+    },
+    "answerable_all_target_sites_at_k": {
+      "passed": 10,
+      "total": 13
+    },
+    "answerable_all_required_evidence_at_k": {
+      "passed": 10,
+      "total": 13
+    },
+    "answer_correctness": {
+      "passed": 10,
+      "total": 13
+    },
+    "correctness_by_category": {
+      "factual": {
+        "passed": 10,
+        "total": 10
+      },
+      "paraphrased": {
+        "passed": 0,
+        "total": 3
+      },
+      "multi_site": {
+        "passed": 0,
+        "total": 0
+      },
+      "unsupported": {
+        "passed": 0,
+        "total": 0
+      },
+      "partially_unsupported": {
+        "passed": 0,
+        "total": 0
+      }
+    },
+    "unsupported_abstention": {
+      "passed": 0,
+      "total": 0
+    },
+    "relevant_excerpts": 11,
+    "grounded_excerpts": 11,
+    "correctly_cited_excerpts": 11,
+    "total_excerpts": 11,
+    "latency_seconds": {
+      "mean": 2305.151,
+      "median": 22.407,
+      "p95_nearest_rank": 26860.96,
+      "min": 12.256,
+      "max": 26860.96
+    }
+  }
+}
